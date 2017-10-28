@@ -1,6 +1,4 @@
-This Wiki describes a simple way to use a loop to run statistics on all
-but one of the columns in a data frame.  
-I'll use the `mtcars` data for the example.
+This Wiki describes a simple way to use a for loop to run statistics on a data frame with many response variables. I'll use the `mtcars` data for this example.
 
     data(mtcars)
     head(mtcars)
@@ -13,19 +11,19 @@ I'll use the `mtcars` data for the example.
     ## Hornet Sportabout 18.7   8  360 175 3.15 3.440 17.02  0  0    3    2
     ## Valiant           18.1   6  225 105 2.76 3.460 20.22  1  0    3    1
 
-First, its useful to create two dataframes that contain the explainatory
-variables (evars) and response variable (rvars) for easy looping.
+First, its useful to create two data frames that contain the explanatory
+variables (`evars`) and response variable (`rvars`) for easy looping.
 
     evars <- mtcars[,c(2,10)]
     rvars <- mtcars[,c(1,3:9,11)]
 
-Now, we can run an ANOVA comparing the effect of number of cylinders
-(cyl) and gears on the mean of all the resopnse variables. We see, for
+Now, we can run an ANOVA comparing the effect of the number of cylinders
+(cyl) and gears on the mean of all the response variables. We see, for
 instance, that miles per gallon (mpg) differences according to cylinders
 but not gears.
 
     for(y in names(rvars)){
-      ymod<- summary(aov(rvars[[y]] ~ evars$cyl * evars$gear ))
+      ymod <- summary(aov(rvars[[y]] ~ evars$cyl * evars$gear ))
       cat(paste('\nDependent var:', y, '\n'))
       print(ymod)
     }
@@ -115,7 +113,9 @@ but not gears.
 We can also subset the data first and then use a one-sided t-test to
 compare the means of particular groups. Here, we use
 `alternative = "less"` to test for a lower mean in the 4 cylinder group
-compared to the 6 cylinder group.
+compared to the 6 cylinder group. These results show that horsepower
+(hp) are displacement (disp) are significantly higher in the 6 cylinder
+group.
 
     mtcars <- mtcars[mtcars$cyl != "8",] 
     evars <- mtcars[,c(2,10)]
